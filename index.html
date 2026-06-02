@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negotiation One-Pager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a2a2a;
+    --ink-2: #3d5a5a;
+    --ink-3: #7a9090;
+    --rule: #d0d8d8;
+    --surface: #f0f4f4;
+    --white: #ffffff;
+    --accent: #009999;
+    --accent-light: #e0f5f5;
+    --accent-muted: #7ab8b8;
+    --warn: #a0a080;
+    --warn-light: #f5f4ee;
+    --ok: #009999;
+    --ok-light: #e0f5f5;
+    --steel: #7a96a0;
+    --silver: #c8cccc;
+    --khaki: #a0a080;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  /* ── PRINT ─────────────────────────────────── */
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11px; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .page { max-width: 100%; padding: 12px; }
+    input, textarea, select { border: none !important; background: transparent !important; }
+    .editable-label { display: none; }
+  }
+
+  /* ── LAYOUT ─────────────────────────────────── */
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: #009999;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .app-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .btn-ghost {
+    background: var(--white);
+    border-color: var(--rule);
+    color: var(--ink-2);
+  }
+  .btn-ghost:hover { border-color: var(--accent-muted); color: var(--accent); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #1546b8; }
+
+  /* ── HEADER CARD ─────────────────────────────── */
+  .header-card {
+    background: #5a7880;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+    color: white;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .doc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+  }
+
+  .supplier-name-input {
+    font-family: var(--sans);
+    font-size: 26px;
+    font-weight: 600;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .supplier-name-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .header-sub {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .header-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .header-field label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .header-field input {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    outline: none;
+    padding: 2px 0;
+    min-width: 130px;
+    transition: border-color 0.15s;
+  }
+  .header-field input:focus { border-color: rgba(255,255,255,0.5); }
+  .header-field input::placeholder { color: rgba(255,255,255,0.2); }
+
+  .status-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 120px;
+  }
+
+  .status-badge label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .status-select {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .status-select option { background: var(--ink); color: white; }
+
+  /* ── GRID ────────────────────────────────────── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .header-card { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARD ────────────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: #e8ecec;
+  }
+
+  .card-icon {
+    font-size: 13px;
+  }
+
+  .card-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .card-body {
+    padding: 12px 14px;
+  }
+
+  /* ── KPI METRICS ─────────────────────────────── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .kpi-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px;
+    background: var(--surface);
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+  }
+
+  .kpi-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .kpi-value {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 0;
+    line-height: 1.2;
+  }
+  .kpi-value::placeholder { color: var(--rule); font-size: 14px; }
+
+  .kpi-sub {
+    font-size: 10px;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+
+  /* ── DEPENDENCY METER ────────────────────────── */
+  .dep-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .dep-label-text {
+    font-size: 11px;
+    color: var(--ink-2);
+    min-width: 80px;
+  }
+
+  .dep-track {
+    flex: 1;
+    height: 8px;
+    background: var(--rule);
+    border-radius: 99px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .dep-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    pointer-events: none;
+  }
+
+  .dep-fill.high { background: var(--khaki); }
+  .dep-fill.medium { background: var(--steel); }
+
+  .dep-pct {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    min-width: 35px;
+    text-align: right;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: transparent;
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  /* ── TEXT FIELDS ─────────────────────────────── */
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .field-row:last-child { margin-bottom: 0; }
+
+  .field-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .field-input {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 7px 9px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+    resize: none;
+  }
+  .field-input:focus { border-color: var(--accent-muted); background: white; }
+  .field-input::placeholder { color: var(--rule); }
+
+  textarea.field-input {
+    line-height: 1.5;
+    min-height: 64px;
+  }
+
+  /* ── POSITIONS TABLE ─────────────────────────── */
+  .positions-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .positions-table th {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .positions-table td {
+    padding: 4px 4px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+
+  .positions-table tr:last-child td { border-bottom: none; }
+
+  .positions-table input {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 4px 4px;
+    border-radius: 4px;
+    transition: background 0.1s;
+  }
+  .positions-table input:focus { background: var(--accent-light); }
+
+  .pos-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 99px;
+  }
+  .pos-tag.must { background: var(--ok-light); color: var(--ok); }
+  .pos-tag.want { background: var(--accent-light); color: var(--accent); }
+  .pos-tag.give { background: var(--warn-light); color: var(--warn); }
+
+  .pos-priority-select {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    color: var(--ink-2);
+    padding: 2px 4px;
+  }
+
+  /* ── POWER BALANCE ───────────────────────────── */
+  .power-scale {
+    position: relative;
+    height: 32px;
+    margin: 16px 0 8px;
+  }
+
+  .power-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 6px;
+    transform: translateY(-50%);
+    background: linear-gradient(to right, #009999 0%, #c8cccc 40%, #c8cccc 60%, #a0a080 100%);
+    border-radius: 99px;
+  }
+
+  .power-thumb {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border: 2.5px solid var(--accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: left 0.1s;
+  }
+
+  .power-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .power-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  input[type="range"].power-range {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    transform: translateY(-50%);
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+    z-index: 2;
+  }
+  input[type="range"].power-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    border: 2.5px solid var(--accent);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: grab;
+  }
+
+  .power-value-display {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-2);
+    font-style: italic;
+  }
+
+  /* ── ALTERNATIVES ────────────────────────────── */
+  .alt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    padding: 4px 10px 4px 10px;
+    margin: 3px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+
+  .alt-pill button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+  }
+  .alt-pill button:hover { color: var(--warn); }
+
+  .alt-add-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .alt-input {
+    flex: 1;
+    font-family: var(--sans);
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 5px 9px;
+    outline: none;
+  }
+  .alt-input:focus { border-color: var(--accent-muted); }
+
+  .alt-add-btn {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent-muted);
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .alt-add-btn:hover { background: var(--accent); color: white; }
+
+  /* ── TACTICS CHECKLIST ───────────────────────── */
+  .tactic-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .tactic-item:last-child { border-bottom: none; }
+
+  .tactic-check {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: white;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .tactic-check.checked { background: var(--accent); border-color: var(--accent); }
+
+  .tactic-text {
+    font-size: 11px;
+    color: var(--ink-2);
+    flex: 1;
+    user-select: none;
+  }
+  .tactic-text.checked { color: var(--ink-3); text-decoration: line-through; }
+
+  /* ── SCORING RING ────────────────────────────── */
+  .readiness-ring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    gap: 6px;
+  }
+
+  .ring-svg { overflow: visible; }
+
+  .ring-score {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    fill: var(--ink);
+  }
+  .ring-sub {
+    font-size: 9px;
+    fill: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  .footer-strip {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-field label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .footer-field input {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 4px 8px;
+    outline: none;
+  }
+  .footer-field input:focus { border-color: var(--accent-muted); }
+
+  /* ── CONFIDENCE DOTS ─────────────────────────── */
+  .dot-row {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--rule);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .dot.filled { background: var(--accent); border-color: var(--accent); }
+
+  .dot-label {
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 4px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- TOOLBAR -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <div class="logo-mark">N1</div>
+      <span class="app-title">Negotiation Prep · One-Pager</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-ghost" onclick="clearAll()">↺ Reset</button>
+      <button class="btn btn-ghost" onclick="window.print()">⎙ Print / PDF</button>
+      <button class="btn btn-primary" onclick="saveData()">↓ Save Draft</button>
+    </div>
+  </div>
+
+  <!-- HEADER CARD -->
+  <div class="header-card">
+    <div class="header-meta">
+      <div class="doc-label">Supplier / Counterpart</div>
+      <input class="supplier-name-input" id="supplierName" type="text" placeholder="Supplier Name" />
+      <div class="header-sub">
+        <div class="header-field">
+          <label>Category</label>
+          <input type="text" id="category" placeholder="e.g. Packaging" />
+        </div>
+        <div class="header-field">
+          <label>Lead Negotiator</label>
+          <input type="text" id="negotiator" placeholder="Your name" />
+        </div>
+        <div class="header-field">
+          <label>Negotiation Date</label>
+          <input type="date" id="negDate" />
+        </div>
+        <div class="header-field">
+          <label>Location / Format</label>
+          <input type="text" id="location" placeholder="e.g. On-site / Video" />
+        </div>
+      </div>
+    </div>
+    <div class="status-badge">
+      <label>Status</label>
+      <select class="status-select" id="statusSelect">
+        <option>🟡 Drafting</option>
+        <option>🔵 Ready</option>
+        <option>🟢 Completed</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ROW 1: Financials + Relationship -->
+  <div class="grid-2">
+
+    <!-- FINANCIAL SNAPSHOT -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">💰</span>
+        <span class="card-title">Financial Snapshot</span>
+      </div>
+      <div class="card-body">
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div class="kpi-label">Purchase Volume (PVO)</div>
+            <input class="kpi-value" type="text" placeholder="€ 0" id="pvo" />
+            <div class="kpi-sub">our annual spend w/ supplier</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Supplier Turnover</div>
+            <input class="kpi-value" type="text" placeholder="€ 0" id="supplierTO" />
+            <div class="kpi-sub">total supplier revenue</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Our Turnover</div>
+            <input class="kpi-value" type="text" placeholder="€ 0" id="ourTO" />
+            <div class="kpi-sub">our company revenue</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">PVO / Supplier TO</div>
+            <div class="kpi-value" id="pvoShare" style="color:var(--ink-3); font-size:14px;">— %</div>
+            <div class="kpi-sub">our share of their revenue</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="field-row">
+            <div class="field-label">Target Saving / Goal (€ or %)</div>
+            <input class="field-input" type="text" id="targetSaving" placeholder="e.g. 5% price reduction, -€200k" />
+          </div>
+          <div class="field-row" style="margin-bottom:0">
+            <div class="field-label">Contract Value / Term</div>
+            <input class="field-input" type="text" id="contractValue" placeholder="e.g. €1.2M / 3-year framework" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATIONSHIP & DEPENDENCY -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">⚖️</span>
+        <span class="card-title">Dependency & Power Balance</span>
+      </div>
+      <div class="card-body">
+        <div class="dep-row">
+          <span class="dep-label-text">Our dependency</span>
+          <div class="dep-track" id="ourDepTrack">
+            <div class="dep-fill" id="ourDepFill" style="width:50%"></div>
+            <input type="range" min="0" max="100" value="50" oninput="updateDep('our', this.value)" />
+          </div>
+          <span class="dep-pct" id="ourDepPct">50%</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-label-text">Their dependency</span>
+          <div class="dep-track" id="theirDepTrack">
+            <div class="dep-fill" id="theirDepFill" style="width:50%"></div>
+            <input type="range" min="0" max="100" value="50" oninput="updateDep('their', this.value)" />
+          </div>
+          <span class="dep-pct" id="theirDepPct">50%</span>
+        </div>
+
+        <div style="margin: 10px 0 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);">Negotiation Power</div>
+        <div class="power-scale">
+          <div class="power-track"></div>
+          <input type="range" class="power-range" min="0" max="100" value="50" id="powerRange" oninput="updatePower(this.value)" />
+        </div>
+        <div class="power-labels">
+          <span class="power-label" style="color:var(--ok)">◀ We hold power</span>
+          <span class="power-label" style="color:var(--warn)">They hold power ▶</span>
+        </div>
+        <div class="power-value-display" id="powerDisplay">Balanced</div>
+
+        <div style="margin-top: 12px;">
+          <div class="field-row" style="margin-bottom:0">
+            <div class="field-label">Relationship Quality</div>
+            <select class="field-input" id="relQuality" style="height:auto;">
+ select —</option>
+              <option>🤝 Strategic Partnership</option>
+              <option>⚡ Challenger</option>
+              <option>🏛️ Incumbent</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Positions + Alternatives -->
+  <div class="grid-2">
+
+    <!-- POSITIONS / ISSUES -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🎯</span>
+        <span class="card-title">Negotiation Positions & Issues</span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <table class="positions-table">
+          <thead>
+            <tr>
+              <th style="width:32%">Issue / Topic</th>
+              <th style="width:20%">Our Target</th>
+              <th style="width:20%">Walk-away</th>
+              <th style="width:14%">Priority</th>
+              <th style="width:14%">Type</th>
+            </tr>
+          </thead>
+          <tbody id="positionsBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+        <div style="padding: 8px 10px;" class="no-print">
+          <button class="alt-add-btn" onclick="addPosition()" style="font-size:11px; padding:4px 10px;">+ Add Issue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATNA / ALTERNATIVES -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🔀</span>
+        <span class="card-title">BATNA & Alternatives</span>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <div class="field-label">Our BATNA</div>
+          <textarea class="field-input" id="ourBatna" placeholder="Best alternative if negotiation fails (e.g. switch to supplier B, in-house production…)" rows="2"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Their Likely BATNA</div>
+          <textarea class="field-input" id="theirBatna" placeholder="What is their best outside option? How strong is it?" rows="2"></textarea>
+        </div>
+        <div class="field-label" style="margin-bottom: 6px;">Alternative Suppliers / Options</div>
+        <div id="altPills"></div>
+        <div class="alt-add-row no-print">
+          <input class="alt-input" id="altInput" type="text" placeholder="Add alternative supplier…" onkeydown="if(event.key==='Enter') addAlt()" />
+          <button class="alt-add-btn" onclick="addAlt()">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Interests + Tactics + Readiness -->
+  <div class="grid-3">
+
+    <!-- INTERESTS -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🧩</span>
+        <span class="card-title">Interests & Motivations</span>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <div class="field-label">Our Key Interests</div>
+          <textarea class="field-input" id="ourInterests" placeholder="What do we really need? (beyond stated positions)" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-label">Their Likely Interests</div>
+          <textarea class="field-input" id="theirInterests" placeholder="What do they care about? Volume commitment, references, speed…" rows="3"></textarea>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div class="field-label">Potential Tradables / Value-adds</div>
+          <textarea class="field-input" id="tradables" placeholder="Longer contract, better payment terms, volume guarantee…" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- TACTICS -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">♟️</span>
+        <span class="card-title">Tactics & Preparation</span>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom: 10px;">
+          <div class="field-label" style="margin-bottom:6px;">Planned Tactics</div>
+          <div id="tacticsList">
+            <!-- filled by JS -->
+          </div>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div class="field-label">Opening Statement / Anchor</div>
+          <textarea class="field-input" id="openingStatement" placeholder="How will you open the negotiation? What's your anchor?" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- READINESS -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <span class="card-title">Readiness & Confidence</span>
+      </div>
+      <div class="card-body">
+        <div class="readiness-ring">
+          <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--rule)" stroke-width="8"/>
+            <circle id="ringArc" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="8"
+              stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round"
+              transform="rotate(-90 50 50)" style="transition: stroke-dashoffset 0.4s ease;" />
+            <text class="ring-score" x="50" y="54" text-anchor="middle" id="ringScoreText">0%</text>
+            <text class="ring-sub" x="50" y="67" text-anchor="middle">ready</text>
+          </svg>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+          <div id="readinessChecks"></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="field-label" style="margin-bottom: 4px;">Team Confidence</div>
+          <div class="dot-row" id="confidenceDots"></div>
+          <div class="dot-label" id="confidenceLabel">Not rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES FOOTER -->
+  <div class="footer-strip">
+    <div style="flex:1; min-width:200px;">
+      <div class="field-label" style="margin-bottom:4px;">Final Notes / Open Questions</div>
+      <input class="field-input" type="text" id="finalNotes" placeholder="Anything still open or to confirm before the meeting…" style="max-width:100%"/>
+    </div>
+    <div class="footer-field">
+      <label>Prepared by</label>
+      <input type="text" id="preparedBy" placeholder="Name" style="width:110px"/>
+    </div>
+    <div class="footer-field">
+      <label>Reviewed by</label>
+      <input type="text" id="reviewedBy" placeholder="Name" style="width:110px"/>
+    </div>
+    <div class="footer-field">
+      <label>Version</label>
+      <input type="text" id="docVersion" value="v1.0" style="width:50px"/>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────
+let alts = [];
+let confidence = 0;
+
+const defaultPositions = [
+  { issue: 'Unit Price', target: '', walkaway: '', priority: 'Must', type: 'must' },
+  { issue: 'Payment Terms', target: '', walkaway: '', priority: 'Want', type: 'want' },
+  { issue: 'Volume Commitment', target: '', walkaway: '', priority: 'Give', type: 'give' },
+];
+
+const defaultTactics = [
+  'Anchor high / early',
+  'Use competitive quotes as leverage',
+  'Bundle issues — avoid single-issue negotiation',
+  'Use silence strategically',
+  'Escalation clause prepared',
+  'Defined walk-away point communicated internally',
+];
+
+const readinessItems = [
+  'Market benchmarks gathered',
+  'BATNA confirmed & strong',
+  'All stakeholders aligned',
+  'Historical data reviewed',
+  'Negotiation team briefed',
+  'Agenda sent to supplier',
+];
+
+// ── INIT ──────────────────────────────────────────────
+window.onload = () => {
+  loadData();
+  initPositions();
+  initTactics();
+  initReadiness();
+  initConfidenceDots();
+  updateReadinessScore();
+  updatePVO();
+};
+
+// ── POSITIONS ─────────────────────────────────────────
+function initPositions() {
+  const body = document.getElementById('positionsBody');
+  body.innerHTML = '';
+  const saved = JSON.parse(localStorage.getItem('positions') || 'null') || defaultPositions;
+  saved.forEach((p, i) => addPositionRow(p));
+}
+
+function addPosition() {
+  addPositionRow({ issue: '', target: '', walkaway: '', priority: 'Want', type: 'want' });
+}
+
+function addPositionRow(p) {
+  const body = document.getElementById('positionsBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" value="${p.issue}" placeholder="e.g. Price" onchange="savePositions()" /></td>
+    <td><input type="text" value="${p.target}" placeholder="€ / %" onchange="savePositions()" /></td>
+    <td><input type="text" value="${p.walkaway}" placeholder="limit" onchange="savePositions()" /></td>
+    <td>
+      <select class="pos-priority-select" onchange="updatePosType(this); savePositions()">
+        <option ${p.priority==='Must'?'selected':''}>Must</option>
+        <option ${p.priority==='Want'?'selected':''}>Want</option>
+        <option ${p.priority==='Give'?'selected':''}>Give</option>
+      </select>
+    </td>
+    <td><span class="pos-tag ${p.type}">${p.priority}</span></td>
+  `;
+  // sync tag when select changes
+  const sel = tr.querySelector('select');
+  sel.addEventListener('change', () => {
+    const tag = tr.querySelector('.pos-tag');
+    const val = sel.value;
+    tag.className = 'pos-tag ' + val.toLowerCase();
+    tag.textContent = val;
+  });
+  body.appendChild(tr);
+}
+
+function updatePosType(sel) {}
+function savePositions() {
+  const rows = document.querySelectorAll('#positionsBody tr');
+  const data = [];
+  rows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const sel = row.querySelector('select');
+    data.push({ issue: inputs[0].value, target: inputs[1].value, walkaway: inputs[2].value, priority: sel.value, type: sel.value.toLowerCase() });
+  });
+  localStorage.setItem('positions', JSON.stringify(data));
+}
+
+// ── TACTICS ──────────────────────────────────────────
+let tacticStates = {};
+
+function initTactics() {
+  const saved = JSON.parse(localStorage.getItem('tactics') || '{}');
+  tacticStates = saved;
+  const list = document.getElementById('tacticsList');
+  list.innerHTML = '';
+  defaultTactics.forEach((t, i) => {
+    const checked = tacticStates[i] || false;
+    const div = document.createElement('div');
+    div.className = 'tactic-item';
+    div.innerHTML = `
+      <div class="tactic-check ${checked ? 'checked' : ''}" id="tc${i}">${checked ? '✓' : ''}</div>
+      <span class="tactic-text ${checked ? 'checked' : ''}" id="tt${i}">${t}</span>
+    `;
+    div.onclick = () => toggleTactic(i);
+    list.appendChild(div);
+  });
+}
+
+function toggleTactic(i) {
+  tacticStates[i] = !tacticStates[i];
+  const check = document.getElementById('tc' + i);
+  const text = document.getElementById('tt' + i);
+  check.className = 'tactic-check' + (tacticStates[i] ? ' checked' : '');
+  check.textContent = tacticStates[i] ? '✓' : '';
+  text.className = 'tactic-text' + (tacticStates[i] ? ' checked' : '');
+  localStorage.setItem('tactics', JSON.stringify(tacticStates));
+}
+
+// ── READINESS ─────────────────────────────────────────
+let readinessStates = {};
+
+function initReadiness() {
+  const saved = JSON.parse(localStorage.getItem('readiness') || '{}');
+  readinessStates = saved;
+  const container = document.getElementById('readinessChecks');
+  container.innerHTML = '';
+  readinessItems.forEach((item, i) => {
+    const checked = readinessStates[i] || false;
+    const div = document.createElement('div');
+    div.className = 'tactic-item';
+    div.style.padding = '4px 0';
+    div.innerHTML = `
+      <div class="tactic-check ${checked ? 'checked' : ''}" id="rc${i}">${checked ? '✓' : ''}</div>
+      <span class="tactic-text ${checked ? 'checked' : ''}" id="rt${i}" style="font-size:10.5px">${item}</span>
+    `;
+    div.onclick = () => toggleReadiness(i);
+    container.appendChild(div);
+  });
+}
+
+function toggleReadiness(i) {
+  readinessStates[i] = !readinessStates[i];
+  const check = document.getElementById('rc' + i);
+  const text = document.getElementById('rt' + i);
+  check.className = 'tactic-check' + (readinessStates[i] ? ' checked' : '');
+  check.textContent = readinessStates[i] ? '✓' : '';
+  text.className = 'tactic-text' + (readinessStates[i] ? ' checked' : '');
+  localStorage.setItem('readiness', JSON.stringify(readinessStates));
+  updateReadinessScore();
+}
+
+function updateReadinessScore() {
+  const total = readinessItems.length;
+  const done = Object.values(readinessStates).filter(Boolean).length;
+  const pct = Math.round((done / total) * 100);
+  const circumference = 251.2;
+  const offset = circumference - (pct / 100) * circumference;
+  document.getElementById('ringArc').style.strokeDashoffset = offset;
+  document.getElementById('ringScoreText').textContent = pct + '%';
+  const arc = document.getElementById('ringArc');
+  if (pct >= 80) arc.style.stroke = 'var(--ok)';
+  else if (pct >= 50) arc.style.stroke = 'var(--accent)';
+  else arc.style.stroke = 'var(--warn)';
+}
+
+// ── CONFIDENCE DOTS ───────────────────────────────────
+const confLabels = ['', 'Very Low', 'Low', 'Moderate', 'High', 'Very High'];
+
+function initConfidenceDots() {
+  const saved = parseInt(localStorage.getItem('confidence') || '0');
+  confidence = saved;
+  const row = document.getElementById('confidenceDots');
+  row.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i <= confidence ? ' filled' : '');
+    dot.onclick = () => setConfidence(i);
+    row.appendChild(dot);
+  }
+  document.getElementById('confidenceLabel').textContent = confLabels[confidence] || 'Not rated';
+}
+
+function setConfidence(val) {
+  confidence = val;
+  localStorage.setItem('confidence', val);
+  initConfidenceDots();
+}
+
+// ── DEPENDENCY SLIDERS ────────────────────────────────
+function updateDep(who, val) {
+  const fill = document.getElementById(who + 'DepFill');
+  const pct = document.getElementById(who + 'DepPct');
+  fill.style.width = val + '%';
+  pct.textContent = val + '%';
+  const n = parseInt(val);
+  fill.className = 'dep-fill' + (n >= 70 ? ' high' : n >= 40 ? ' medium' : '');
+}
+
+// ── POWER BALANCE ─────────────────────────────────────
+function updatePower(val) {
+  const n = parseInt(val);
+  const labels = ['We hold strong power', 'We hold power', 'Slight advantage ours', 'Balanced', 'Slight advantage theirs', 'They hold power', 'They hold strong power'];
+  const idx = Math.round((n / 100) * (labels.length - 1));
+  document.getElementById('powerDisplay').textContent = labels[idx];
+}
+
+// ── PVO CALCULATION ───────────────────────────────────
+function updatePVO() {
+  const pvo = parseFloat((document.getElementById('pvo').value || '').replace(/[^0-9.]/g, ''));
+  const sto = parseFloat((document.getElementById('supplierTO').value || '').replace(/[^0-9.]/g, ''));
+  const display = document.getElementById('pvoShare');
+  if (pvo && sto && sto > 0) {
+    const share = ((pvo / sto) * 100).toFixed(1);
+    display.textContent = share + '%';
+    display.style.color = parseFloat(share) > 10 ? 'var(--ok)' : 'var(--ink-3)';
+  } else {
+    display.textContent = '— %';
+    display.style.color = 'var(--ink-3)';
+  }
+}
+document.addEventListener('input', e => {
+  if (['pvo','supplierTO'].includes(e.target.id)) updatePVO();
+});
+
+// ── ALTERNATIVES ──────────────────────────────────────
+function renderAlts() {
+  const container = document.getElementById('altPills');
+  container.innerHTML = '';
+  alts.forEach((a, i) => {
+    const pill = document.createElement('span');
+    pill.className = 'alt-pill';
+    pill.innerHTML = `${a} <button onclick="removeAlt(${i})">×</button>`;
+    container.appendChild(pill);
+  });
+}
+
+function addAlt() {
+  const input = document.getElementById('altInput');
+  const val = input.value.trim();
+  if (val) { alts.push(val); input.value = ''; renderAlts(); saveData(); }
+}
+
+function removeAlt(i) {
+  alts.splice(i, 1);
+  renderAlts();
+  saveData();
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────
+const textFields = ['supplierName','category','negotiator','negDate','location',
+  'pvo','supplierTO','ourTO','targetSaving','contractValue',
+  'ourBatna','theirBatna','ourInterests','theirInterests','tradables',
+  'openingStatement','finalNotes','preparedBy','reviewedBy','docVersion'];
+
+const selectFields = ['statusSelect','relQuality'];
+
+function saveData() {
+  const data = {};
+  textFields.forEach(id => { const el = document.getElementById(id); if(el) data[id] = el.value; });
+  selectFields.forEach(id => { const el = document.getElementById(id); if(el) data[id] = el.value; });
+  data.alts = alts;
+  data.power = document.getElementById('powerRange').value;
+  data.ourDep = document.querySelector('#ourDepTrack input').value;
+  data.theirDep = document.querySelector('#theirDepTrack input').value;
+  localStorage.setItem('negOnePager', JSON.stringify(data));
+  savePositions();
+  const btn = document.querySelector('.btn-primary');
+  btn.textContent = '✓ Saved';
+  setTimeout(() => btn.textContent = '↓ Save Draft', 1500);
+}
+
+function loadData() {
+  const raw = localStorage.getItem('negOnePager');
+  if (!raw) return;
+  const data = JSON.parse(raw);
+  textFields.forEach(id => { const el = document.getElementById(id); if(el && data[id] !== undefined) el.value = data[id]; });
+  selectFields.forEach(id => { const el = document.getElementById(id); if(el && data[id]) el.value = data[id]; });
+  if (data.alts) { alts = data.alts; renderAlts(); }
+  if (data.power) { document.getElementById('powerRange').value = data.power; updatePower(data.power); }
+  if (data.ourDep) { document.querySelector('#ourDepTrack input').value = data.ourDep; updateDep('our', data.ourDep); }
+  if (data.theirDep) { document.querySelector('#theirDepTrack input').value = data.theirDep; updateDep('their', data.theirDep); }
+}
+
+function clearAll() {
+  if (!confirm('Reset all fields? This cannot be undone.')) return;
+  localStorage.removeItem('negOnePager');
+  localStorage.removeItem('positions');
+  localStorage.removeItem('tactics');
+  localStorage.removeItem('readiness');
+  localStorage.removeItem('confidence');
+  location.reload();
+}
+
+// ── AUTO-SAVE ─────────────────────────────────────────
+document.addEventListener('input', () => saveData());
+document.addEventListener('change', () => saveData());
+</script>
+</body>
+</html>
